@@ -9,7 +9,7 @@ The files go into a separate PRIVATE repository (EVIDENCE_REPO, cloned by the wo
 EVIDENCE_TOKEN secret), with one line per capture in its manifest.csv. Nothing here is published on the site.
 Until that repository and secret exist, only the Internet Archive copies are requested.
 
-Usage (by the hourly workflow, after the scraper): python evidence.py <previous rates.json>
+Usage (by the twice-daily workflow, after the scraper): python evidence.py <previous rates.json>
 """
 import csv, gzip, hashlib, json, os, re, sys, time
 from datetime import datetime, timezone, timedelta
@@ -18,7 +18,7 @@ from pathlib import Path
 USER_AGENT = "MortgageRatesBot/1.0 (+https://whatstherate.ca)"
 REPO = Path(os.environ.get("EVIDENCE_DIR", "evidence-repo"))
 BASELINE_DAYS = 30
-BASELINE_PER_RUN = 6  # spread the monthly baseline copies over several hourly runs
+BASELINE_PER_RUN = 6  # spread the monthly baseline copies over several runs
 FIELDS = ["captured_at_utc", "lender", "url", "reason", "rates", "screenshot", "screenshot_sha256", "html", "html_sha256", "wayback"]
 
 

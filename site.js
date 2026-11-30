@@ -81,7 +81,7 @@ const rateOf = (l, p) => l.cells[p] ? l.cells[p].rate : Infinity;
   // Footer on every page
   const year = new Date().getFullYear();
   main && main.insertAdjacentHTML("beforeend", `<footer class="sitefoot"><nav aria-label="Footer"><a href="${base}index.html">Today's rates</a><a href="${base}my-rates.html">My rates</a><a href="${base}index.html#gics">GIC rates</a><a href="${base}index.html#savings">Savings rates</a><a href="${base}calculators.html">Calculators</a><a href="${base}rate-history.html">Rate history</a><a href="${base}weekly-changes.html">Rate changes</a><a href="${base}compare.html">Compare lenders</a><a href="${base}report.html">Shop</a><a href="${base}rate-alerts.html">Rate alerts</a><a href="${base}rate-hold.html">Rate-hold watchdog</a><a href="${base}crash-course.html">Rates Explained</a><a href="${base}crash-faq.html">FAQ</a><a href="${base}glossary.html">Glossary</a><a href="${base}about.html">About</a><a href="${base}terms.html">Terms and privacy</a></nav>`
-    + `<p>Rates are collected from each lender's own website every hour, or three times a day for a few lenders. Information only, not financial advice: always confirm rates and terms with the lender.</p>`
+    + `<p>Rates are collected from each lender's own website twice a day, at about 6 am and 6 pm Toronto time. Information only, not financial advice: always confirm rates and terms with the lender.</p>`
     + `<p>© ${year} What's the rate?${typeof CONTACT_EMAIL !== "undefined" && CONTACT_EMAIL ? ` · <a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>` : ""}</p></footer>`);
 })();
 

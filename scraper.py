@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Collect mortgage rates from the lenders in institutions.yaml and write rates.json and history.json.
 
-  python scraper.py                           run the scrape (what the hourly job does)
+  python scraper.py                           run the scrape (what the twice-daily job does)
   python scraper.py --inspect URL             show the rates on a page with the text just before each one
   python scraper.py --inspect URL --browser   same, for pages that load their rates with JavaScript
   python scraper.py --demo                    write sample data so the site has something to show

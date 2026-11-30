@@ -1,5 +1,5 @@
 """Write feed.xml: an Atom feed of lender rate changes from history.json (newest first), so visitors can follow
-rate moves in any feed reader app. Run by the hourly workflow after the scraper."""
+rate moves in any feed reader app. Run by the twice-daily workflow after the scraper."""
 import json, html
 from datetime import date, timedelta
 from pathlib import Path

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's the rate? Compare today's mortgage, GIC and savings rates in Canada</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme")==="dark"?"dark":"light"}catch(e){document.documentElement.dataset.theme="light"}</script>
-<meta name="description" content="Compare today&#x27;s best mortgage, GIC and savings rates from Canadian banks and credit unions, updated every hour, with free plain-language calculators and guides.">
+<meta name="description" content="Compare today&#x27;s best mortgage, GIC and savings rates from Canadian banks and credit unions, updated twice a day, with free plain-language calculators and guides.">
 <link rel="canonical" href="https://whatstherate.ca/">
 <link rel="icon" href="favicon.svg?v=103" type="image/svg+xml">
 <link rel="icon" href="favicon.ico?v=103" sizes="48x48">
@@ -16,7 +16,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="What's the rate?">
 <meta property="og:title" content="What&#x27;s the rate?">
-<meta property="og:description" content="Compare today&#x27;s best mortgage, GIC and savings rates from Canadian banks and credit unions, updated every hour, with free plain-language calculators and guides.">
+<meta property="og:description" content="Compare today&#x27;s best mortgage, GIC and savings rates from Canadian banks and credit unions, updated twice a day, with free plain-language calculators and guides.">
 <meta property="og:url" content="https://whatstherate.ca/">
 <meta property="og:image" content="https://whatstherate.ca/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
 <link rel="preload" href="fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=103">
-<script type="application/ld+json" id="ld" data-live="1">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://whatstherate.ca/#page", "url": "https://whatstherate.ca/", "name": "What's the rate? Compare today's mortgage, GIC and savings rates in Canada", "description": "Compare today's best mortgage, GIC and savings rates from Canadian banks and credit unions, updated every hour, with free plain-language calculators and guides.", "inLanguage": "en-CA", "isPartOf": {"@type": "WebSite", "name": "What's the rate?", "url": "https://whatstherate.ca/"}, "publisher": {"@type": "Organization", "name": "What's the rate?", "url": "https://whatstherate.ca/", "logo": "https://whatstherate.ca/apple-touch-icon.png"}, "dateModified": "2026-11-03"}]}</script>
+<script type="application/ld+json" id="ld" data-live="1">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://whatstherate.ca/#page", "url": "https://whatstherate.ca/", "name": "What's the rate? Compare today's mortgage, GIC and savings rates in Canada", "description": "Compare today's best mortgage, GIC and savings rates from Canadian banks and credit unions, updated twice a day, with free plain-language calculators and guides.", "inLanguage": "en-CA", "isPartOf": {"@type": "WebSite", "name": "What's the rate?", "url": "https://whatstherate.ca/"}, "publisher": {"@type": "Organization", "name": "What's the rate?", "url": "https://whatstherate.ca/", "logo": "https://whatstherate.ca/apple-touch-icon.png"}, "dateModified": "2026-11-03"}]}</script>
 </head>
 <body data-page="rates">
 <main id="top">
@@ -34,7 +34,7 @@
 <header id="site-header"></header>
 <div class="hero">
 <div><h1>Compare today's<br><span class="hl">rates</span></h1>
-<p class="lede" id="lede">Mortgage, GIC and savings rates from Canadian lenders, updated every hour.</p>
+<p class="lede" id="lede">Mortgage, GIC and savings rates from Canadian lenders, updated twice a day.</p>
 <div class="m" id="updated">Loading rates…</div></div>
 <div class="side"><div class="pr" id="policy" hidden></div><div class="pr" id="prime" hidden></div></div>
 </div>
@@ -93,7 +93,7 @@
 <a href="calc-payment.html">I want lower payments <span aria-hidden="true">→</span></a>
 </div>
 </details>
-<p class="f">Rates are collected from each lender's website every hour, except BMO, CIBC, Vancity, Meridian, Beem Credit Union, PC Financial and Simplii Financial's mortgages, whose rates are read three times a day. Where a lender lists both posted and special-offer rates, this page shows the special-offer rate. Rates may be out of date or incomplete, so confirm the current rate and terms with the lender before you decide.</p>
+<p class="f">Rates are collected from each lender's website twice a day, at about 6 am and 6 pm Toronto time. Where a lender lists both posted and special-offer rates, this page shows the special-offer rate. Rates may be out of date or incomplete, so confirm the current rate and terms with the lender before you decide.</p>
 <p class="f" id="fn1" hidden><b>* BoC policy rate:</b> the Bank of Canada's target for the overnight rate, which is what big financial institutions charge each other for one-day loans. When it changes, banks usually move their prime rates too, which affects variable-rate mortgages.</p>
 <p class="f" id="fn2" hidden><b>** Prime rate:</b> the typical prime lending rate of Canada's major banks, published weekly. Variable-rate mortgages are priced off prime. Each lender sets its own prime rate, so yours may differ slightly.</p>
 </main>
@@ -293,7 +293,7 @@ loadRates().then(d => { try {
     const n = a.textContent.trim(), l = all.find(x => x.name === n);  // every lender, including those with only GICs or savings
     if (!a.querySelector(".lg-logo")) a.insertAdjacentHTML("afterbegin", logo(n, l ? l.source : ""));
   });
-  if (all.length) $("lede").textContent = `Mortgage, GIC and savings rates from ${all.length} Canadian lenders, updated every hour.`;
+  if (all.length) $("lede").textContent = `Mortgage, GIC and savings rates from ${all.length} Canadian lenders, updated twice a day.`;
   updatedAt = d.updated_at; tick();
   $("demo").hidden = !d.demo;
   const today = todayISO();

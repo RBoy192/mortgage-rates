@@ -31,7 +31,7 @@ function renderTerm(){
   const rows = ranked(term), best = rows.length ? rows[0].c.rate : null;
   $("best").innerHTML = best == null ? "" : `<div class="k"><em>${dep ? "Highest" : "Lowest"} ${esc(nameOf(term))} rate today</em><b>${pct(best)}</b>${rows.filter(r => r.rank === 1).map(r => esc(r.l.name)).join(", ")}</div>`
     + `<div class="k"><em>${dep ? "Lowest" : "Highest"}</em><b>${pct(rows[rows.length - 1].c.rate)}</b>${esc(rows[rows.length - 1].l.name)}</div>`
-    + `<div class="k"><em>Lenders compared</em><b>${rows.length}</b>Updated every hour</div>`;
+    + `<div class="k"><em>Lenders compared</em><b>${rows.length}</b>Updated twice a day</div>`;
   $("rows").innerHTML = rows.map(r => {
     const ch = r.c.stale ? null : weekChange(hist.series[r.l.name + "|" + term], r.c.rate), gap = dep ? best - r.c.rate : r.c.rate - best;
     return `<tr${r.rank === 1 ? ' class="top"' : ""}><td class="rk">${r.rank}</td>`

@@ -1,4 +1,4 @@
-// Rate history charts. Data: history.json (one value per lender, product and day), written by the hourly update.
+// Rate history charts. Data: history.json (one value per lender, product and day), written by the twice-daily update.
 (function(){
 if (typeof SITE_VERSION === "undefined") return;
 const RANGES = [["1M", 31], ["3M", 92], ["6M", 183], ["1Y", 366], ["5Y", 1827], ["10Y", 3653], ["All", Infinity]];

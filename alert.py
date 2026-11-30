@@ -1,7 +1,7 @@
 """Open, update or close a GitHub issue when rates stop refreshing, so the site owner gets an email.
 
 A rate needs attention when it has been shown as "not refreshed" for more than a day: the lender's page couldn't be read
-(the site keeps showing the last good figure), or a hand-entered rate is more than a week old. Run by the hourly
+(the site keeps showing the last good figure), or a hand-entered rate is more than a week old. Run by the twice-daily
 workflow after the scraper, with GH_TOKEN set. The issue closes itself once everything refreshes again.
 """
 import json, subprocess, sys
@@ -48,7 +48,7 @@ def main():
     if found:
         body = ("These rates on whatstherate.ca haven't refreshed for more than a day. The site keeps showing the last good "
                 "figure, greyed out as \"not refreshed\".\n\n" + "\n".join(found)
-                + "\n\nThis issue updates itself every hour and closes on its own once everything refreshes again.")
+                + "\n\nThis issue updates itself twice a day and closes on its own once everything refreshes again.")
         if issue is None:
             gh("issue", "create", "--title", TITLE, "--body", body)
             print("Opened an issue:", len(found), "rates need attention")

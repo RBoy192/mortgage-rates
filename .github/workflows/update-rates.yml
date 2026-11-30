@@ -1,8 +1,11 @@
 name: Update rates
 on:
+  # Twice a day, at 6 am and 6 pm Toronto time. GitHub's schedule is in UTC and has no daylight saving time, so this
+  # starts at both possible UTC hours (10/11 and 22/23), plus a backup start 30 minutes later in case GitHub skips
+  # a run when it's busy. The "When to run" job below lets only the first start after 6:00 (or 18:00) do the update.
   schedule:
-    - cron: "50 * * * *"   # every hour at :50
-    - cron: "20 * * * *"   # backup start at :20: GitHub sometimes skips scheduled runs when it's busy
+    - cron: "0 10,11,22,23 * * *"
+    - cron: "30 10,11,22,23 * * *"
   workflow_dispatch:       # adds a "Run workflow" button on the Actions tab
 permissions:
   contents: write
@@ -13,7 +16,43 @@ concurrency:
   group: rates
   cancel-in-progress: false
 jobs:
+  gate:
+    name: When to run
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    outputs:
+      run: ${{ steps.check.outputs.run }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: rates.json
+          sparse-checkout-cone-mode: false
+      - id: check
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          from datetime import datetime
+          from zoneinfo import ZoneInfo
+          tz = ZoneInfo("America/Toronto")
+          now = datetime.now(tz)
+          if os.environ["EVENT"] != "schedule":  # started by hand or by another workflow or scheduled task: always run
+              print("run=true"); raise SystemExit
+          if now.hour < 6:  # the UTC start meant for 6:00 in the other half of the year
+              print("run=false"); raise SystemExit
+          slot = now.replace(hour=18 if now.hour >= 18 else 6, minute=0, second=0, microsecond=0)
+          try:
+              last = datetime.fromisoformat(json.load(open("rates.json"))["updated_at"].replace("Z", "+00:00"))
+          except Exception:
+              last = None
+          due = last is None or last < slot
+          print("run=" + ("true" if due else "false"))
+          PY
+          cat "$GITHUB_OUTPUT"
   update:
+    needs: gate
+    if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-24.04
     environment:
       name: github-pages
