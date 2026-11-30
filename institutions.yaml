@@ -138,7 +138,7 @@
     - {product: "Savings promo", url: "https://www.scotiabank.com/ca/en/personal/bank-accounts/savings-accounts.html", label: "You can earn up to", mode: "browser", note: "Up to this rate for the first 3 months, for new High Interest Savings clients"}
     # Redeemable (cashable) GIC rates
     - {product: "1-year redeemable GIC", label: "Regular Cashable", nth: 1, url: "https://www.scotiabank.com/ca/en/personal/rates-prices/gic-rates.html"}
-    - {product: "2-year redeemable GIC", label: "On a 24-month term", whole: true, url: "https://www.scotiabank.com/ca/en/personal/rates-prices/gic-rates.html"}
+    # 2-year redeemable GIC: Scotiabank stopped offering it (only 1-year cashable GICs on the page as of Nov 30, 2026)
 
 - name: Tangerine
   url: https://www.tangerine.ca/en/rates/mortgage-rates
@@ -153,11 +153,11 @@
     - product: 5-year variable
       label: "5 Year Variable Mortgage"
     # GIC and savings rates (their own pages)
-    - {product: "1-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "1 Year Guaranteed Investment", mode: "browser"}
-    - {product: "2-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "2 Year Guaranteed Investment", mode: "browser"}
-    - {product: "3-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "3 Year Guaranteed Investment", mode: "browser"}
-    - {product: "4-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "4 Year Guaranteed Investment", mode: "browser"}
-    - {product: "5-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "5 Year Guaranteed Investment", mode: "browser"}
+    - {product: "1-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "1 year", mode: "browser"}
+    - {product: "2-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "2 year", mode: "browser"}
+    - {product: "3-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "3 year", mode: "browser"}
+    - {product: "4-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "4 year", mode: "browser"}
+    - {product: "5-year GIC", url: "https://www.tangerine.ca/en/rates/gic-rates", label: "5 year", mode: "browser"}
     - {product: "Savings", url: "https://www.tangerine.ca/en/rates/savings-account-rates", label: "Savings Account", mode: "browser"}
 
 - name: National Bank
@@ -393,7 +393,7 @@
     - {product: "5-year GIC", url: "https://servus.ca/rates", label: "5 Year", after: ["Guaranteed Investment Certificates (GIC)", "Long Term GIC - Annual Interest"], nth: 2}
     - {product: "Savings", url: "https://servus.ca/rates", label: "$5,000.00 - $24,999.99", after: ["Personal Savings Accounts", "Personal Premium Savings"]}
     # Redeemable (cashable) GIC rates
-    - {product: "1-year redeemable GIC", label: "1 Year Redeemable New Money GIC", after: "Guaranteed Investment Certificates (GIC)", note: "New money", url: "https://servus.ca/rates"}
+    - {product: "1-year redeemable GIC", label: "1 Year", after: ["Guaranteed Investment Certificates (GIC)", "1 Year Redeemable GIC"], nth: 2, url: "https://servus.ca/rates"}
 
 - name: Manulife Bank
   url: https://manulifebank.ca/current-rates.html
@@ -577,7 +577,7 @@
     - {product: "2-year GIC", url: "https://www.conexus.ca/rates/term-deposit-rates", label: "2 Years", after: "Non-redeemable"}
     - {product: "3-year GIC", url: "https://www.conexus.ca/rates/term-deposit-rates", label: "3 Years", after: "Non-redeemable"}
     - {product: "4-year GIC", url: "https://www.conexus.ca/rates/term-deposit-rates", label: "4 Years", after: "Non-redeemable"}
-    - {product: "5-year GIC", url: "https://www.conexus.ca/rates/term-deposit-rates", label: "5 Years", after: "Non-redeemable"}
+    - {product: "5-year GIC", url: "https://www.conexus.ca/rates/term-deposit-rates", label: "5 Year", after: "Non-redeemable"}
     - {product: "Savings", url: "https://www.conexus.ca/personal/accounts/savings", label: "$5,000.01 - $25,000"}
     # Redeemable (cashable) GIC rates
     - {product: "1-year redeemable GIC", label: "Redeemable", url: "https://www.conexus.ca/rates/term-deposit-rates"}
