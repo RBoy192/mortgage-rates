@@ -225,12 +225,12 @@
   source: https://www.bmo.com/main/personal/investments/gic/gic-rates/
 - institution: BMO
   product: Savings
-  rate: 0.45
+  rate: 0.40
   checked: 2026-12-01
   source: https://www.bmo.com/en-ca/main/personal/bank-accounts/savings-accounts/savings-amplifier/
 - institution: BMO
   product: Savings promo
-  rate: 5.00
+  rate: 5.10
   checked: 2026-12-01
   source: https://www.bmo.com/en-ca/main/personal/bank-accounts/savings-accounts/savings-amplifier/
 - institution: Vancity
