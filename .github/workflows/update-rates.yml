@@ -39,9 +39,15 @@ jobs:
           now = datetime.now(tz)
           if os.environ["EVENT"] != "schedule":  # started by hand or by another workflow or scheduled task: always run
               print("run=true"); raise SystemExit
-          if now.hour < 6:  # the UTC start meant for 6:00 in the other half of the year
-              print("run=false"); raise SystemExit
-          slot = now.replace(hour=18 if now.hour >= 18 else 6, minute=0, second=0, microsecond=0)
+          # The most recent 6:00 or 18:00 (yesterday's 18:00 before 6 am). GitHub can start a scheduled run hours
+          # late; a late run still updates if that slot hasn't been done yet.
+          from datetime import timedelta
+          if now.hour >= 18:
+              slot = now.replace(hour=18, minute=0, second=0, microsecond=0)
+          elif now.hour >= 6:
+              slot = now.replace(hour=6, minute=0, second=0, microsecond=0)
+          else:
+              slot = (now - timedelta(days=1)).replace(hour=18, minute=0, second=0, microsecond=0)
           try:
               last = datetime.fromisoformat(json.load(open("rates.json"))["updated_at"].replace("Z", "+00:00"))
           except Exception:
