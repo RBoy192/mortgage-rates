@@ -451,6 +451,19 @@ class TestDeposits(unittest.TestCase):
         self.assertEqual(seen, [("https://x/mortgage", ["5-year fixed"]), ("https://x/gic", ["1-year GIC", "Savings"])])
 
 
+    def test_rbc_savings_promo_is_read_from_the_offer_line(self):
+        # December 2026 layout: the promo is only in the offer line above the table (the "First 3 months" row now sits
+        # in hidden template markup the scraper skips), and the visible table shows only the regular rate.
+        html = ('<div><p class="mar-0 mobile-hidden">Earn 4.70% interest for 3 months</p><a>Open Account</a></div>'
+                '<template><table><tr><td>First 3 months</td><td>9.99%</td></tr></table></template>'
+                '<table><tr><th>Time</th><th>Rate</th></tr><tr><td>Thereafter</td><td>0.650%</td></tr></table>')
+        soup = BeautifulSoup(html, "html.parser")
+        promo = {"product": "Savings promo", "label": "interest for 3 months", "whole": True}
+        self.assertEqual(scraper.extract(soup, promo)[0], 4.7)
+        self.assertEqual(scraper.extract(soup, {"product": "Savings", "label": "Thereafter"})[0], 0.65)
+        with self.assertRaises(ValueError):  # the old label no longer finds a visible rate
+            scraper.extract(soup, {"product": "Savings promo", "label": "First 3 months"})
+
 class TestEvidence(unittest.TestCase):
     def test_only_automatic_fresh_changes_count(self):
         import evidence
