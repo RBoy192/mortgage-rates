@@ -45,7 +45,7 @@
     - {product: "4-year GIC", url: "https://www.rbcroyalbank.com/investments/gic-rates.html", label: "4 years", after: "Non-Redeemable GIC", plain: true}
     - {product: "5-year GIC", url: "https://www.rbcroyalbank.com/investments/gic-rates.html", label: "on an 5 year term", whole: true}
     - {product: "Savings", url: "https://www.rbcroyalbank.com/bank-accounts/savings-accounts/high-interest-savings-account.html", label: "Thereafter"}
-    - {product: "Savings promo", url: "https://www.rbcroyalbank.com/bank-accounts/savings-accounts/high-interest-savings-account.html", label: "First 3 months", note: "First 3 months, for new clients"}
+    - {product: "Savings promo", url: "https://www.rbcroyalbank.com/bank-accounts/savings-accounts/high-interest-savings-account.html", label: "interest for 3 months", whole: true, note: "First 3 months, for new clients"}  # read from the offer line "Earn 4.70% interest for 3 months": since Dec 2026 RBC no longer puts the "First 3 months" row in the page's visible table
     # Redeemable (cashable) GIC rates
     - {product: "1-year redeemable GIC", label: "1 year", after: ["Interest rates are subject to change without notice at any time", "Redeemable GIC"], plain: true, url: "https://www.rbcroyalbank.com/investments/gic-rates.html"}
     - {product: "2-year redeemable GIC", label: "2 years", after: ["Interest rates are subject to change without notice at any time", "Redeemable GIC"], plain: true, url: "https://www.rbcroyalbank.com/investments/gic-rates.html"}
