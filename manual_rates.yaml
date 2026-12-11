@@ -305,32 +305,32 @@
   source: https://www.meridiancu.ca/personal/rates-and-fees/savings-accounts-rates
 - institution: Beem Credit Union
   product: 1-year GIC
-  rate: 3.30
+  rate: 3.50
   checked: 2026-12-11
   source: https://beemcreditunion.ca/rates
 - institution: Beem Credit Union
   product: 2-year GIC
-  rate: 3.45
+  rate: 3.65
   checked: 2026-12-11
   source: https://beemcreditunion.ca/rates
 - institution: Beem Credit Union
   product: 3-year GIC
-  rate: 3.60
-  checked: 2026-12-11
-  source: https://beemcreditunion.ca/rates
-- institution: Beem Credit Union
-  product: 4-year GIC
   rate: 3.70
   checked: 2026-12-11
   source: https://beemcreditunion.ca/rates
 - institution: Beem Credit Union
-  product: 5-year GIC
+  product: 4-year GIC
   rate: 3.80
   checked: 2026-12-11
   source: https://beemcreditunion.ca/rates
 - institution: Beem Credit Union
+  product: 5-year GIC
+  rate: 3.90
+  checked: 2026-12-11
+  source: https://beemcreditunion.ca/rates
+- institution: Beem Credit Union
   product: 1-year redeemable GIC
-  rate: 2.30
+  rate: 2.60
   checked: 2026-12-11
   source: https://beemcreditunion.ca/rates
 - institution: Beem Credit Union
